@@ -3,7 +3,7 @@ package com.example.ec_site.user;
 public class UserRegisterForm {
 	private String userName;
     private String email;
-    private String passwords;
+    private String password;
     private String confirmPassword;
 	public String getUserName() {
 		return userName;
@@ -18,10 +18,10 @@ public class UserRegisterForm {
 		this.email = email;
 	}
 	public String getPassword() {
-		return passwords;
+		return password;
 	}
 	public void setPassword(String password) {
-		this.passwords = password;
+		this.password = password;
 	}
 	public String getConfirmPassword() {
 		return confirmPassword;

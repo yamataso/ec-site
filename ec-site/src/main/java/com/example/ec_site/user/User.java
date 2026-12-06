@@ -23,7 +23,6 @@ public class User {
     @Column(name = "user_name_kana")
     private String userNameKana;
     
-    // 追加：電話番号用カラムのマッピング
     @Column(name = "phone")
     private String phone;
     
