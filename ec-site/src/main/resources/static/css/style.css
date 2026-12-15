@@ -279,3 +279,48 @@ main.main-container {
     border-radius: 4px;
     cursor: pointer;
 }
+
+.cart-add-container {
+    max-width: 960px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.cart-add-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start;
+    margin: 30px 0 50px;
+}
+
+.cart-add-image img {
+    width: 450px;
+    height: 300px;
+    object-fit: cover;
+    background-color: #d8dce3;
+}
+
+.cart-add-info p {
+    font-size: 16px;
+    margin: 0 0 18px;
+}
+
+.cart-add-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.btn-primary {
+    display: inline-block;
+    background-color: #0d6efd;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-primary:hover {
+    background-color: #0b5ed7;
+}

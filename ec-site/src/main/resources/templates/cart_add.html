@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>カート追加画面</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="cart-add-container">
+        <h2>カート追加画面</h2>
+
+        <div class="cart-add-content">
+            <!-- 左側：商品画像（450×300） -->
+            <div class="cart-add-image">
+                <img th:src="@{${addedProduct.imgPath}}" th:alt="${addedProduct.productName}">
+            </div>
+
+            <!-- 右側：商品名・個数・カート内の合計 -->
+            <div class="cart-add-info">
+                <p>商品名：<span th:text="${addedProduct.productName}">サンプル商品</span></p>
+                <p>個数：<span th:text="${addedQuantity}">1</span></p>
+                <p>カート内の合計：<span th:text="${#numbers.formatInteger(totalAmount, 1, 'COMMA')}">0</span>円</p>
+            </div>
+        </div>
+
+        <!-- 下部：3つのアクションボタン -->
+        <div class="cart-add-actions">
+            <a th:href="@{/checkout}" class="btn-primary">レジに進む</a>
+            <a th:href="@{/cart}" class="btn-primary">カートに移動</a>
+            <a th:href="@{/top}" class="btn-primary">TOP画面に戻る</a>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

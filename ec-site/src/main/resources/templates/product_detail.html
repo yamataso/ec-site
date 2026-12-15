@@ -32,15 +32,23 @@
 
             <!-- 右側：カート・購入ボックス -->
             <div class="detail-right-box">
-                <button type="button" class="btn-cart">カートに入れる</button>
-                <div class="purchase-details">
-                    <p>数量：
-                        <select name="quantity">
-                            <option value="1">1</option>
-                            <option value="2">2</option>
-                            <option value="3">3</option>
-                        </select>
-                    </p>
+			<form th:action="@{/cart/add}" method="post">
+			    <!-- どの商品かを識別するための隠しフィールド -->
+			    <input type="hidden" name="productId" th:value="${product.productId}">
+			    <button type="submit" class="btn-cart">カートに入れる</button>
+
+			    <div>
+			        <label for="quantity">数量：</label>
+			        <select id="quantity" name="quantity">
+			            <option value="1">1</option>
+			            <option value="2">2</option>
+			            <option value="3">3</option>
+			            <option value="4">4</option>
+			            <option value="5">5</option>
+			        </select>
+			    </div>
+			
+			</form>
                     <p>価格：<span th:text="${product.price}">0</span>円</p>
                     <p>税込価格：<span th:text="${product.taxPrice}">0</span>円</p>
                     <p>在庫表示：<span th:text="${product.stock > 0 ? '在庫あり' : '在庫切れ'}">在庫表示</span></p>
