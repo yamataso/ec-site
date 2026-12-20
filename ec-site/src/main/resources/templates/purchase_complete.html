@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>注文完了画面</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="purchase-detail-page">
+        <h2>注文完了</h2>
+        <p>ご注文ありがとうございました。注文番号：<strong th:text="${order.orderId}">1</strong></p>
+
+        <!-- 注文内容 -->
+        <section class="purchase-section">
+            <h3>&lt;ご注文内容&gt;</h3>
+            <div class="option-card">
+                <div th:each="item : ${orderItems}" class="cart-item-row">
+                    <div class="cart-item-image">
+                        <img th:src="@{${item.product.imgPath}}" th:alt="${item.product.productName}">
+                    </div>
+                    <div class="cart-item-meta">
+                        <p>商品名：<span th:text="${item.product.productName}">商品名</span></p>
+                        <p>数量：<span th:text="${item.quantity}">1</span></p>
+                        <p>消費税込金額：<span th:text="${#numbers.formatInteger(item.subtotalTaxPrice, 1, 'COMMA')}">0</span>円</p>
+                    </div>
+                </div>
+                <p>
+                    <strong>合計金額（税込）：
+                        <span th:text="${#numbers.formatInteger(order.totalAmount, 1, 'COMMA')}">0</span>円
+                    </strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- 配送先・お支払い情報 -->
+        <section class="purchase-section">
+            <h3>&lt;お届け先・お支払い情報&gt;</h3>
+            <div class="option-card">
+                <p>名前：<span th:text="${purchaseForm.selectedName}">名前</span></p>
+                <p>住所：<span th:text="${purchaseForm.selectedAddress}">住所</span></p>
+                <p>アパート名等：<span th:text="${#strings.isEmpty(purchaseForm.selectedApartment) ? 'なし' : purchaseForm.selectedApartment}">なし</span></p>
+                <p>
+                    カード番号：
+                    <span th:with="card=${purchaseForm.selectedCardNumber}"
+                          th:text="${card != null and #strings.length(card) >= 4 ? '***********' + #strings.substring(card, #strings.length(card) - 4) : '未入力'}">
+                        ***********0000
+                    </span>
+                </p>
+            </div>
+        </section>
+
+        <div class="purchase-actions">
+            <a th:href="@{/top}" class="btn-blue">TOP画面に戻る</a>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
