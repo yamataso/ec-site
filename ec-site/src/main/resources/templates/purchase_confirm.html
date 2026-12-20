@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>購入品確認画面</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="purchase-detail-page">
+        <h2>購入品確認画面</h2>
+
+        <!-- ご注文商品・合計金額 -->
+        <section class="purchase-section">
+            <h3>&lt;ご注文内容&gt;</h3>
+            <div class="option-card">
+                <div th:if="${isSinglePurchase}">
+                    <div class="cart-item-row">
+                        <div class="cart-item-image">
+                            <img th:src="@{${singleProduct.imgPath}}" th:alt="${singleProduct.productName}">
+                        </div>
+                        <div class="cart-item-meta">
+                            <p>商品名：<span th:text="${singleProduct.productName}">商品名</span></p>
+                            <p>個数：<span th:text="${singleQuantity}">1</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div th:if="${!isSinglePurchase}">
+                    <div th:each="item : ${cartList}" class="cart-item-row">
+                        <div class="cart-item-image">
+                            <img th:src="@{${item.product.imgPath}}" th:alt="${item.product.productName}">
+                        </div>
+                        <div class="cart-item-meta">
+                            <p>商品名：<span th:text="${item.product.productName}">商品名</span></p>
+                            <p>個数：<span th:text="${item.quantity}">1</span></p>
+                            <p>消費税込小計：<span th:text="${#numbers.formatInteger(item.subtotalTaxPrice, 1, 'COMMA')}">0</span>円</p>
+                        </div>
+                    </div>
+                </div>
+
+                <p>
+                    <strong>合計金額（税込）：
+                        <span th:text="${#numbers.formatInteger(totalTaxPrice, 1, 'COMMA')}">0</span>円
+                    </strong>
+                </p>
+            </div>
+        </section>
+
+        <!-- 受け取り場所（固定表示） -->
+        <section class="purchase-section">
+            <h3>&lt;受け取り場所&gt;</h3>
+            <div class="option-card">
+                <p>名前：<span th:text="${purchaseForm.selectedName}">名前</span></p>
+                <p>住所：<span th:text="${purchaseForm.selectedAddress}">住所</span></p>
+                <p>アパート名等：<span th:text="${#strings.isEmpty(purchaseForm.selectedApartment) ? 'なし' : purchaseForm.selectedApartment}">なし</span></p>
+            </div>
+        </section>
+
+        <!-- お支払い情報（固定表示・下4桁マスキング） -->
+        <section class="purchase-section">
+            <h3>&lt;お支払い情報（ダミー）&gt;</h3>
+            <div class="option-card">
+                <p>
+                    カード区分：
+                    <span th:text="${purchaseForm.paymentOption == 'card2' ? 'カード2' : 'カード1'}">カード1</span>
+                </p>
+                <p>
+                    カード番号：
+                    <span th:with="card=${purchaseForm.selectedCardNumber}"
+                          th:text="${card != null and #strings.length(card) >= 4 ? '***********' + #strings.substring(card, #strings.length(card) - 4) : '未入力'}">
+                        ***********0000
+                    </span>
+                </p>
+                <p>
+                    有効期限：
+                    <span th:text="${#strings.isEmpty(purchaseForm.selectedExpiry) ? '未入力' : purchaseForm.selectedExpiry}">MM/YY</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- アクションボタン -->
+        <div class="cart-add-actions">
+            <a th:href="@{/purchase/detail}" class="btn-primary">編集</a>
+
+            <form th:action="@{/purchase/complete}" method="post" class="logout-form">
+                <button type="submit" class="btn-blue">注文を確定する</button>
+            </form>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

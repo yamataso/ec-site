@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>カート詳細画面</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="cart-detail-page">
+        <h2>カート詳細画面</h2>
+
+        <div th:if="${cartList == null or cartList.isEmpty()}" class="cart-empty">
+            <p>カートに商品は入っていません。</p>
+            <a th:href="@{/top}" class="btn-blue">TOP画面に戻る</a>
+        </div>
+
+        <div th:if="${cartList != null and !cartList.isEmpty()}" class="cart-detail-layout">
+            <!-- 左〜中央：カート内商品リスト -->
+            <div class="cart-items-column">
+                <div th:each="item : ${cartList}" class="cart-item-row">
+                    <div class="cart-item-image">
+                        <img th:src="@{${item.product.imgPath}}" th:alt="${item.product.productName}">
+                    </div>
+
+                    <div class="cart-item-meta">
+                        <p>商品名：<span th:text="${item.product.productName}">商品名</span></p>
+
+                        <!-- 数量セレクト（変更時に自動送信） -->
+                        <form th:action="@{/cart/update}" method="post" class="qty-form">
+                            <input type="hidden" name="cartId" th:value="${item.cartId}">
+                            <label th:for="'qty_' + ${item.cartId}">数量：</label>
+                            <select th:id="'qty_' + ${item.cartId}" name="quantity" onchange="this.form.submit()">
+                                <option th:each="n : ${#numbers.sequence(1, item.product.stock)}"
+                                        th:value="${n}"
+                                        th:text="${n}"
+                                        th:selected="${n == item.quantity}">1</option>
+                            </select>
+                        </form>
+
+                        <!-- 削除ボタン -->
+                        <form th:action="@{/cart/delete}" method="post" class="delete-form">
+                            <input type="hidden" name="cartId" th:value="${item.cartId}">
+                            <button type="submit" class="btn-red">削除</button>
+                        </form>
+
+                        <p>価格：<span th:text="${item.subtotalPrice}">0</span>円</p>
+                        <p>消費税込金額：<span th:text="${item.subtotalTaxPrice}">0</span>円</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右枠：合計サマリーとレジへ進むボタン -->
+            <aside class="cart-summary-box">
+                <p><strong>個数：</strong><span th:text="${totalQuantity}">0</span></p>
+                <p><strong>金額：</strong><span th:text="${totalPrice}">0</span>円</p>
+                <p><strong>消費税込金額：</strong><span th:text="${totalTaxPrice}">0</span>円</p>
+
+                <a th:href="@{/purchase/detail}" class="btn-blue">レジに進む</a>
+            </aside>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
