@@ -62,18 +62,30 @@
             <a th:href="@{/top}">TOP画面へ戻る</a>
         </div>
 
-        <!-- 口コミセクション（現時点はレイアウトのみ） -->
-        <div class="review-section">
+        <!-- 口コミセクション -->
+        <div class="review-section" th:if="${product != null}">
             <h3>&lt;口コミ&gt;</h3>
-            <div class="review-card">
-                <p>ユーザー名：</p>
-                <p>投稿日時：</p>
-                <p>コメント：</p>
-                <p>評価（5段階）：</p>
+
+            <div th:if="${reviewList == null or reviewList.isEmpty()}" class="review-card">
+                <p>口コミはありません</p>
             </div>
+
+            <div th:each="review : ${reviewList}" class="review-card">
+			    <p>ユーザー名：<span th:text="${review.dummyUserName}">ユーザー名</span></p>
+			    <p>投稿日：<span th:text="${#temporals.format(review.createdAt, 'yyyy/MM/dd HH:mm')}">2026/01/01</span></p>
+			    <p>コメント：<span th:text="${review.comment}">コメント</span></p>
+			    <p>
+			        評価（5段階）：
+			        <span th:text="${'★'.repeat(review.rating) + '☆'.repeat(5 - review.rating)}">★★★★★</span>
+			    </p>
+			    <div th:if="${review.reviewImgPath != null and !#strings.isEmpty(review.reviewImgPath)}">
+			        <img th:src="@{${review.reviewImgPath}}" alt="口コミ画像" style="max-width: 240px; height: auto;">
+			    </div>
+			</div>
+
             <div class="review-buttons">
                 <a th:href="@{/purchase/detail(productId=${product.productId}, quantity=1)}" class="btn-single-buy">単品購入</a>
-				<a th:href="@{/reviews/new(productId=${product.productId})}" class="btn-review-post">口コミ投稿</a>
+                <a th:href="@{/reviews/new(productId=${product.productId})}" class="btn-review-post">口コミ投稿</a>
             </div>
         </div>
     </main>
