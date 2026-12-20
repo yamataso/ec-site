@@ -17,7 +17,7 @@ public class SecurityConfig {
 		http
 			.authorizeHttpRequests(auth -> auth
 				// /top を除外し、ログイン画面、新規登録画面、静用リソース、エラーページのみ認証不要にする
-				.requestMatchers("/login", "/user_register", "/css/**", "/error").permitAll()
+				.requestMatchers("/login", "/user_register", "/css/**", "/error", "/uploads/**").permitAll()
 				// その他のリクエストはすべて認証を必須にする
 				.anyRequest().authenticated()
 			)
