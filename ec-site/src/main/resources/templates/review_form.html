@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>口コミ投稿画面</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="purchase-detail-page">
+        <h2>口コミ投稿画面</h2>
+
+        <p th:if="${errorMessage}" style="color: #dc3545; font-weight: bold;" th:text="${errorMessage}"></p>
+
+        <section class="purchase-section">
+            <div class="option-card">
+                <p>対象商品：<strong th:text="${product.productName}">商品名</strong></p>
+            </div>
+        </section>
+
+        <form th:action="@{/reviews}" method="post" th:object="${reviewForm}" enctype="multipart/form-data">
+            <input type="hidden" th:field="*{productId}">
+
+            <section class="purchase-section">
+                <div class="option-card">
+                    <div class="field-group">
+                        <label for="dummyUserName">ユーザー名（必須）</label><br>
+                        <input id="dummyUserName" type="text" th:field="*{dummyUserName}" required placeholder="表示するお名前">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="rating">評価（1〜5）</label><br>
+                        <select id="rating" th:field="*{rating}" required>
+                            <option value="5">5（★★★★★）</option>
+                            <option value="4">4（★★★★☆）</option>
+                            <option value="3">3（★★★☆☆）</option>
+                            <option value="2">2（★★☆☆☆）</option>
+                            <option value="1">1（★☆☆☆☆）</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="email">メールアドレス（必須）</label><br>
+                        <input id="email" type="text" th:field="*{email}" required placeholder="example@mail.com">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="comment">コメント（必須・300文字以内）</label><br>
+                        <textarea id="comment" th:field="*{comment}" rows="5" maxlength="300" required
+                                  style="width: 100%; max-width: 520px; padding: 8px;"
+                                  placeholder="商品の感想を入力してください（300文字以内）"></textarea>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="imageFile">画像（任意）</label><br>
+                        <input id="imageFile" type="file" name="imageFile" accept="image/*">
+                    </div>
+                </div>
+            </section>
+
+            <div class="cart-add-actions">
+                <a th:href="@{/product/{id}(id=${product.productId})}" class="btn-primary">戻る</a>
+                <button type="submit" class="btn-blue">投稿</button>
+            </div>
+        </form>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
