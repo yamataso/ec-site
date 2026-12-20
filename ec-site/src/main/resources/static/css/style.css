@@ -324,3 +324,105 @@ main.main-container {
 .btn-primary:hover {
     background-color: #0b5ed7;
 }
+
+.cart-detail-page,
+.purchase-detail-page {
+    max-width: 1120px;
+    margin: 32px auto;
+    padding: 0 20px;
+}
+
+.cart-detail-layout {
+    display: flex;
+    gap: 32px;
+    align-items: flex-start;
+}
+
+.cart-items-column {
+    flex: 1;
+}
+
+.cart-item-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 28px;
+}
+
+.cart-item-image img {
+    width: 450px;
+    height: 300px;
+    object-fit: cover;
+    background-color: #d8dce3;
+}
+
+.cart-item-meta p {
+    margin: 0 0 12px;
+}
+
+.qty-form,
+.delete-form {
+    margin-bottom: 12px;
+}
+
+.cart-summary-box {
+    width: 240px;
+    border: 1px solid #d9d9d9;
+    padding: 20px;
+    background-color: #fff;
+}
+
+.cart-summary-box p {
+    margin: 0 0 14px;
+}
+
+.purchase-section {
+    margin-bottom: 28px;
+}
+
+.option-card {
+    border: 1px solid #d9d9d9;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    background-color: #fff;
+}
+
+.radio-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.field-group {
+    margin-bottom: 12px;
+}
+
+.field-group input[type="text"] {
+    width: 100%;
+    max-width: 420px;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.btn-blue {
+    display: inline-block;
+    background-color: #0d6efd;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-red {
+    background-color: #dc3545;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}

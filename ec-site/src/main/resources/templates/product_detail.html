@@ -32,7 +32,7 @@
 
             <!-- 右側：カート・購入ボックス -->
             <div class="detail-right-box">
-			<form th:action="@{/cart/add}" method="post">
+			<form th:action="@{/cart_add}" method="post">
 			    <!-- どの商品かを識別するための隠しフィールド -->
 			    <input type="hidden" name="productId" th:value="${product.productId}">
 			    <button type="submit" class="btn-cart">カートに入れる</button>
@@ -72,8 +72,8 @@
                 <p>評価（5段階）：</p>
             </div>
             <div class="review-buttons">
-                <button type="button" class="btn-single-buy">単品購入</button>
-                <button type="button" class="btn-review-post">口コミ投稿</button>
+                <a th:href="@{/purchase/detail(productId=${product.productId}, quantity=1)}" class="btn-single-buy">単品購入</a>
+				<a th:href="@{/reviews/new(productId=${product.productId})}" class="btn-review-post">口コミ投稿</a>
             </div>
         </div>
     </main>
