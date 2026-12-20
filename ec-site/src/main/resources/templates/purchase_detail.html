@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>購入品詳細画面</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="purchase-detail-page">
+        <h2>購入品詳細画面</h2>
+
+        <!-- 合計金額サマリー表示 -->
+        <section class="purchase-section">
+            <h3>&lt;ご注文内容&gt;</h3>
+            <div class="option-card">
+                <p th:if="${isSinglePurchase}">
+                    商品：<span th:text="${singleProduct.productName}">商品名</span>
+                    （数量：<span th:text="${singleQuantity}">1</span>）
+                </p>
+                <p th:if="${!isSinglePurchase}">
+                    カート内商品合計（<span th:text="${totalQuantity}">0</span>点）
+                </p>
+                <p>
+                    <strong>合計金額（税込）：
+                        <span th:text="${#numbers.formatInteger(totalTaxPrice, 1, 'COMMA')}">0</span>円
+                    </strong>
+                </p>
+            </div>
+        </section>
+
+        <form th:action="@{/purchase/confirm}" method="post" th:object="${purchaseForm}">
+            <input type="hidden" th:field="*{productId}">
+            <input type="hidden" th:field="*{quantity}">
+
+            <!-- ＜受け取り場所＞ -->
+            <section class="purchase-section">
+                <h3>&lt;受け取り場所&gt;</h3>
+
+                <div class="option-card">
+                    <label class="radio-label">
+                        <input type="radio" th:field="*{addressOption}" value="preset">
+                        <span>登録情報を使用</span>
+                    </label>
+                    <div class="field-group">
+                        <p>名前：<span th:text="*{presetName}">名前</span></p>
+                        <input type="hidden" th:field="*{presetName}">
+                    </div>
+                    <div class="field-group">
+                        <label for="presetAddress">住所</label>
+                        <input id="presetAddress" type="text" th:field="*{presetAddress}" placeholder="住所を入力してください">
+                    </div>
+                    <div class="field-group">
+                        <label for="presetApartment">アパート名等</label>
+                        <input id="presetApartment" type="text" th:field="*{presetApartment}" placeholder="アパート名・部屋番号等（任意）">
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <label class="radio-label">
+                        <input type="radio" th:field="*{addressOption}" value="custom">
+                        <span>別の受け取り場所を指定</span>
+                    </label>
+                    <div class="field-group">
+                        <label for="customName">名前</label>
+                        <input id="customName" type="text" th:field="*{customName}" placeholder="お名前">
+                    </div>
+                    <div class="field-group">
+                        <label for="customAddress">住所</label>
+                        <input id="customAddress" type="text" th:field="*{customAddress}" placeholder="住所">
+                    </div>
+                    <div class="field-group">
+                        <label for="customApartment">アパート名等</label>
+                        <input id="customApartment" type="text" th:field="*{customApartment}" placeholder="アパート名・部屋番号等（任意）">
+                    </div>
+                </div>
+            </section>
+
+            <!-- ＜お支払い情報＞ -->
+            <section class="purchase-section">
+                <h3>&lt;お支払い情報（ダミー）&gt;</h3>
+
+                <div class="option-card">
+                    <label class="radio-label">
+                        <input type="radio" th:field="*{paymentOption}" value="card1">
+                        <span>カード1</span>
+                    </label>
+                    <div class="field-group">
+                        <label for="cardNumber1">カード番号（数字15桁）</label>
+                        <input id="cardNumber1" type="text" th:field="*{cardNumber1}"
+                               maxlength="15" pattern="\d{15}" inputmode="numeric"
+                               placeholder="例：123456789012345">
+                    </div>
+                    <div class="field-group">
+                        <label for="expiry1">有効期限</label>
+                        <input id="expiry1" type="text" th:field="*{expiry1}" placeholder="MM/YY">
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <label class="radio-label">
+                        <input type="radio" th:field="*{paymentOption}" value="card2">
+                        <span>カード2</span>
+                    </label>
+                    <div class="field-group">
+                        <label for="cardNumber2">カード番号（数字15桁）</label>
+                        <input id="cardNumber2" type="text" th:field="*{cardNumber2}"
+                               maxlength="15" pattern="\d{15}" inputmode="numeric"
+                               placeholder="例：123456789012345">
+                    </div>
+                    <div class="field-group">
+                        <label for="expiry2">有効期限</label>
+                        <input id="expiry2" type="text" th:field="*{expiry2}" placeholder="MM/YY">
+                    </div>
+                </div>
+            </section>
+
+            <div class="purchase-actions">
+                <button type="submit" class="btn-blue">確認</button>
+            </div>
+        </form>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
