@@ -144,16 +144,43 @@ public class PurchaseController {
         return "purchase_confirm";
     }
     
+    @Autowired
+    private OrderService orderService;
+
     @PostMapping("/purchase/complete")
-    public String completePurchase(Principal principal, HttpSession session, Model model) {
+    public String completePurchase(
+            Principal principal,
+            HttpSession session,
+            Model model) {
+
         if (principal == null) {
             return "redirect:/login";
         }
+        User user = userRepository.findByEmail(principal.getName());
+        if (user == null) {
+            return "redirect:/login";
+        }
+
         PurchaseForm form = (PurchaseForm) session.getAttribute("purchaseForm");
         if (form == null) {
             return "redirect:/cart";
         }
-        model.addAttribute("purchaseForm", form);
-        return "purchase_complete";
+
+        try {
+            OrderService.OrderResult result = orderService.placeOrder(user.getUserId(), form);
+
+            // 完了後はセッションの入力保持データを破棄
+            session.removeAttribute("purchaseForm");
+
+            model.addAttribute("order", result.getOrder());
+            model.addAttribute("orderItems", result.getItems());
+            model.addAttribute("purchaseForm", form);
+            return "purchase_complete";
+        } catch (IllegalStateException e) {
+            model.addAttribute("errorMessage", e.getMessage());
+            setPurchaseSummary(user.getUserId(), form.getProductId(), form.getQuantity(), model);
+            model.addAttribute("purchaseForm", form);
+            return "purchase_confirm";
+        }
     }
 }
