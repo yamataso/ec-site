@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>マイページ</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="purchase-detail-page">
+        <h2>マイページ</h2>
+
+        <p th:if="${errorMessage}" style="color: #dc3545; font-weight: bold;" th:text="${errorMessage}"></p>
+        <p th:if="${successMessage}" style="color: #198754; font-weight: bold;" th:text="${successMessage}"></p>
+
+        <!-- 登録情報表示 -->
+        <section class="purchase-section">
+            <h3>&lt;会員情報&gt;</h3>
+            <div class="option-card">
+                <p>名前：<span th:text="${user.userName}">名前</span></p>
+                <p>ひらがな表記：<span th:text="${#strings.isEmpty(user.userNameKana) ? '未登録' : user.userNameKana}">未登録</span></p>
+                <p>電話番号：<span th:text="${#strings.isEmpty(user.phone) ? '未登録' : user.phone}">未登録</span></p>
+                <p>メールアドレス：<span th:text="${user.email}">example@mail.com</span></p>
+                <p>住所：<span th:text="${user.userAddress}">未登録</span></p>
+            </div>
+        </section>
+
+        <!-- 会員情報編集フォーム -->
+        <section class="purchase-section">
+            <h3>&lt;会員情報の編集&gt;</h3>
+            <form th:action="@{/mypage/update}" method="post" th:object="${profileForm}">
+                <div class="option-card">
+                    <div class="field-group">
+                        <label for="userName">名前（必須）</label><br>
+                        <input id="userName" type="text" th:field="*{userName}" required placeholder="例：山田 太郎">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="userNameKana">ひらがな表記</label><br>
+                        <input id="userNameKana" type="text" th:field="*{userNameKana}" placeholder="例：やまだ たろう">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="phone">電話番号</label><br>
+                        <input id="phone" type="text" th:field="*{phone}" placeholder="例：090-1234-5678">
+                    </div>
+
+                    <div class="field-group">
+                        <label for="userAddress">住所</label><br>
+                        <input id="userAddress" type="text" th:field="*{userAddress}" placeholder="例：東京都渋谷区...">
+                    </div>
+                </div>
+
+                <div class="cart-add-actions">
+                    <a th:href="@{/top}" class="btn-primary">TOP画面に戻る</a>
+                    <button type="submit" class="btn-blue">更新する</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>
