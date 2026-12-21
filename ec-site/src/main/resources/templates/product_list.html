@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>商品一覧画面</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <div th:replace="~{fragments/header :: header}"></div>
+
+    <main class="main-container">
+        <h2>商品一覧画面</h2>
+
+        <p>
+            検索結果：<strong th:text="${resultCount}">0</strong>件
+            <span th:if="${keyword != null and !#strings.isEmpty(keyword)}">
+                （キーワード：「<span th:text="${keyword}"></span>」）
+            </span>
+        </p>
+
+        <div th:if="${productList == null or productList.isEmpty()}" class="cart-empty">
+            <p>条件に一致する商品は見つかりませんでした。</p>
+            <a th:href="@{/top}" class="btn-blue">TOP画面に戻る</a>
+        </div>
+
+        <div class="product-grid" th:if="${productList != null and !productList.isEmpty()}">
+            <div class="product-card" th:each="product : ${productList}">
+                <a th:href="@{/product/{id}(id=${product.productId})}" class="product-img-link">
+                    <img th:src="@{${product.imgPath}}"
+                         th:alt="${product.productName}"
+                         class="product-img">
+                </a>
+                <div class="product-info-summary">
+                    <div><strong th:text="${product.productName}">商品名</strong></div>
+                    <div>
+                        メーカー：
+                        <span th:text="${companyNameMap[product.companyId] != null ? companyNameMap[product.companyId] : '未設定'}">メーカー名</span>
+                    </div>
+                    <div>税抜：<span th:text="${#numbers.formatInteger(product.price, 1, 'COMMA')}">0</span>円</div>
+                    <div>
+                        税込：
+                        <span th:with="tax=${product.taxPrice != null ? product.taxPrice : product.price * 1.1}"
+                              th:text="${#numbers.formatInteger(tax, 1, 'COMMA')}">0</span>円
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

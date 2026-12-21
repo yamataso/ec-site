@@ -12,13 +12,19 @@
                 <div class="header-left">
                     <a th:href="@{/top}" class="logo">Cytech EC.</a>
                 </div>
-                
+
                 <!-- 商品検索フォーム -->
                 <div class="header-center">
                     <form th:action="@{/product/search}" method="get" class="search-form">
-                        <input type="text" name="keyword" placeholder="商品名" class="search-input">
+                        <input type="text" name="keyword" th:value="${keyword}" placeholder="商品名・メーカー名" class="search-input">
                         <select name="categoryId" class="category-select">
-                            <option value="">ファッション</option>
+                            <option value="">全カテゴリー</option>
+                            <option th:each="cat : ${headerCategories}"
+                                    th:value="${cat.categoryId}"
+                                    th:text="${cat.categoryName}"
+                                    th:selected="${selectedCategoryId != null and selectedCategoryId == cat.categoryId}">
+                                カテゴリー
+                            </option>
                         </select>
                         <button type="submit" class="search-btn">検索</button>
                     </form>
