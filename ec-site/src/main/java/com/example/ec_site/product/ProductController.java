@@ -1,10 +1,13 @@
 package com.example.ec_site.product;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import com.example.ec_site.review.ReviewService;
 
@@ -31,6 +34,21 @@ public class ProductController {
         model.addAttribute("product", product);
         model.addAttribute("reviewList", reviewService.findByProductId(id));
         return "product_detail";
+    }
+    
+    @GetMapping("/product/search")
+    public String searchProducts(
+            @RequestParam(value = "keyword", required = false) String keyword,
+            @RequestParam(value = "categoryId", required = false) Integer categoryId,
+            Model model) {
+
+        List<Product> products = productService.searchProducts(keyword, categoryId);
+        model.addAttribute("productList", products);
+        model.addAttribute("companyNameMap", productService.getCompanyNameMap());
+        model.addAttribute("keyword", keyword != null ? keyword : "");
+        model.addAttribute("selectedCategoryId", categoryId);
+        model.addAttribute("resultCount", products.size());
+        return "product_list";
     }
     
 }
