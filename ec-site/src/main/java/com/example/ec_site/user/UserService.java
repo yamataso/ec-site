@@ -36,4 +36,28 @@ public class UserService {
         userRepository.save(user);
         return null;
     }
+    
+    public User findByEmail(String email) {
+        return userRepository.findByEmail(email);
+    }
+
+    public String updateProfile(String email, UserProfileForm form) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) {
+            return "ユーザー情報が見つかりませんでした。";
+        }
+        if (form.getUserName() == null || form.getUserName().trim().isEmpty()) {
+            return "名前を入力してください。";
+        }
+
+        user.setUserName(form.getUserName().trim());
+        user.setUserNameKana(form.getUserNameKana() != null ? form.getUserNameKana().trim() : "");
+        user.setPhone(form.getPhone() != null ? form.getPhone().trim() : "");
+        user.setUserAddress(form.getUserAddress() != null && !form.getUserAddress().trim().isEmpty()
+                ? form.getUserAddress().trim() : "未登録");
+        user.setUpdatedAt(LocalDateTime.now());
+
+        userRepository.save(user);
+        return null;
+    }
 }
