@@ -37,8 +37,10 @@
                     <!-- ユーザー名とログアウトを上下に配置するエリア -->
                     <div class="user-menu">
                         <span class="user-info">
-                            ユーザー名：<span th:text="${session.loginUser != null ? session.loginUser.userName : 'ゲスト'}">ユーザー名</span>
-                        </span>
+							<div class="header-user">
+    							ユーザー名：<span th:text="${headerUserName}">ゲスト</span>
+							</div>
+						</span>
                         <form th:action="@{/logout}" method="post" class="logout-form">
                             <button type="submit" class="btn-logout">ログアウト</button>
                         </form>

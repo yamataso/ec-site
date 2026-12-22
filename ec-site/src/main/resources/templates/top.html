@@ -3,43 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <title>TOP画面</title>
-<!-- CSSも忘れずに読み込んでください -->
 <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
-<body>
-    <!-- ヘッダー読込 -->
-    <div th:replace="fragments/header :: header"></div>
+<body class="top-page">
+    <div th:replace="~{fragments/header :: header}"></div>
 
-    <main class="main-container">
-        <h1>TOP画面</h1>
-        
-        <!-- セール品バナー -->
-        <div class="sale-banner">セール品</div>
-        
-        <!-- 商品一覧グリッド -->
-        <div class="product-grid" th:if="${productList != null and !productList.isEmpty()}">
-            <div class="product-card" th:each="product : ${productList}">
-                <!-- 画像がボタン（リンク）になるように設定 -->
-                <a th:href="@{/product/{id}(id=${product.productId})}">
-                    <!-- 
-                      ★ここが重要：th:src で画像パスを指定します。
-                      @{/images/sample1.jpg} のように /images/ から始まるパスを書きます。
-                      データベース上の img_path カラムに保存されているパス（例：/images/sample1.jpg）を
-                      そのまま出力する書き方も可能です。
-                    -->
-                    <img th:src="@{${product.imgPath}}" 
-                         th:alt="${product.productName}" 
-                         class="product-img">
-                </a>
-                <div class="product-info-summary">
-                    <span th:text="${product.productName}">商品名</span><br>
-                    <span th:text="${product.price}">価格</span>円
-                </div>
+    <main class="top-main">
+        <h2 class="top-page-title">TOP画面</h2>
+
+        <!-- POP（お知らせ / ニュース / セール品） -->
+        <section class="top-pop-bar" aria-label="お知らせ">
+            <span class="top-pop-badge">POP</span>
+            <div class="top-pop-items">
+                <span>お知らせ：年末年始の配送スケジュールをご確認ください</span>
+                <span>ニュース：冬物・新着アイテムを順次公開中</span>
+                <span>セール品：対象カテゴリーで期間限定OFF実施中</span>
             </div>
-        </div>
+        </section>
+
+        <!-- セール品（ランダム5件・画像のみ） -->
+        <section class="sale-section" th:if="${saleItems != null and !saleItems.isEmpty()}">
+            <div class="sale-banner">セール品</div>
+
+            <div class="sale-grid sale-grid--five">
+                <a class="sale-card"
+                   th:each="saleCard : ${saleItems}"
+                   th:href="@{/product/{id}(id=${saleCard.product.productId})}">
+                    <div class="sale-img-wrap">
+                        <img th:src="@{${#strings.isEmpty(saleCard.saleItem.salesImgPath) ? saleCard.product.imgPath : saleCard.saleItem.salesImgPath}}"
+                             th:alt="${saleCard.saleItem.saleName}"
+                             class="sale-img">
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <p class="sale-empty" th:if="${saleItems == null or saleItems.isEmpty()}">
+            現在開催中のセール品はありません。
+        </p>
     </main>
 
-    <!-- フッター読込 -->
-    <div th:replace="fragments/footer :: footer"></div>
+    <div th:replace="~{fragments/footer :: footer}"></div>
 </body>
 </html>
