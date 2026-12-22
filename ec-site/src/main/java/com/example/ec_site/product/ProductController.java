@@ -17,11 +17,13 @@ public class ProductController {
     @Autowired
     private ProductService productService;
 
-    // TOP画面表示
+    @Autowired
+    private SaleItemService saleItemService;
+
     @GetMapping({"/top", "/"})
     public String showTop(Model model) {
-        model.addAttribute("productList", productService.findAllProducts());
-        return "top"; 
+        model.addAttribute("saleItems", saleItemService.getRandomActiveSales(5));
+        return "top";
     }
 
     // 【実装】商品詳細画面の表示（/product/1, /product/2 などのURLに対応）
